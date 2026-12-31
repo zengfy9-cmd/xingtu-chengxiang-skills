@@ -1,0 +1,31 @@
+{
+  "name": "xingtu-chengxiang-marketplace",
+  "owner": {
+    "name": "xingtu-chengxiang-skills"
+  },
+  "metadata": {
+    "description": "观星成象：星图 Skill（3D 知识星图与三层学习框架）× 成象 Skill（3D 立体物理/机制拆解可视化）",
+    "version": "1.0.0",
+    "pluginRoot": "./skills"
+  },
+  "plugins": [
+    {
+      "name": "xingtu",
+      "source": "./skills/xingtu",
+      "description": "星图 Skill：将零碎关键词或资料构建为三层结构（核心知识清单 / 知识点关联性 / 最省力切入点与行动路径）并渲染为可交互 3D 知识星图。",
+      "version": "1.0.0",
+      "license": "MIT",
+      "keywords": ["knowledge-map", "3d-graph", "learning-path", "xingtu", "星图"],
+      "category": "learning"
+    },
+    {
+      "name": "chengxiang",
+      "source": "./skills/chengxiang",
+      "description": "成象 Skill：将抽象概念与复杂原理直接转化为可 360° 旋转、可爆炸拆解、可触发动态过程演示的 3D 交互立体模型。",
+      "version": "1.0.0",
+      "license": "MIT",
+      "keywords": ["3d-visualization", "threejs", "explainer", "exploded-view", "chengxiang", "成象"],
+      "category": "visualization"
+    }
+  ]
+}

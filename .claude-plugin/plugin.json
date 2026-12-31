@@ -1,0 +1,10 @@
+{
+  "name": "xingtu-chengxiang-skills",
+  "version": "1.0.0",
+  "description": "星图 Skill（3D 知识地图）× 成象 Skill（3D 立体交互可视化），基于 Understand-Anything、visual-explainer 与 threejs-skills 开源二创。",
+  "license": "MIT",
+  "skills": [
+    "./skills/xingtu",
+    "./skills/chengxiang"
+  ]
+}

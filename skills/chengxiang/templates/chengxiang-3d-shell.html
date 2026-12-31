@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>成象 Skill V2.0 · 工业杂志 3D 动态因果外壳模板</title>
+<script>
+  // 多源 CDN + 本地离线容错加载 Three.js（避免单一 CDN 超时导致白屏）
+  window.__loadThree = function(cb) {
+    if (window.THREE) return cb();
+    var urls = [
+      './three.min.js',
+      'https://cdn.bootcdn.net/ajax/libs/three.js/0.147.0/three.min.js',
+      'https://unpkg.com/three@0.147.0/build/three.min.js',
+      'https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js'
+    ];
+    var i = 0;
+    function next() {
+      if (window.THREE) return cb();
+      if (i >= urls.length) {
+        var el = document.getElementById('detDesc');
+        if (el) el.textContent = 'Three.js 加载失败，请联网或在同目录放置 three.min.js 后刷新。';
+        return;
+      }
+      var s = document.createElement('script');
+      s.src = urls[i++];
+      s.onload = function() { window.THREE ? cb() : next(); };
+      s.onerror = next;
+      document.head.appendChild(s);
+    }
+    next();
+  };
+</script>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: #090b0f; color: #f8fafc;
+    font-family: "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+    line-height: 1.45;
+  }
+  .frame {
+    position: relative; width: 100%; height: 520px; overflow: hidden;
+    background-color: #0b0d11;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+    background-size: 34px 34px;
+    border: 1px solid #222630; border-radius: 12px;
+    user-select: none; touch-action: none;
+  }
+  .telemetry-bg { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+  #gl { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; cursor: grab; }
+  #labels { position: absolute; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; }
+  .tech-tag {
+    position: absolute; transform: translate(-50%, -50%); pointer-events: auto; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px;
+    background: rgba(11,13,17,0.88); border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 4px; color: #f8fafc; font-size: 11px; font-weight: 700; white-space: nowrap;
+  }
+  .tech-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #e1251b; }
+  .tech-tag.active { border-color: #e1251b; background: rgba(225,37,27,0.24); }
+  .editorial-left {
+    position: absolute; top: 22px; left: 22px; bottom: 20px; width: 208px; z-index: 5;
+    display: flex; flex-direction: column; justify-content: space-between; pointer-events: none;
+  }
+  .kicker-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .num-box { background: #e1251b; color: #fff; font-weight: 900; font-size: 12px; padding: 2px 7px; }
+  .kicker-name { font-size: 13px; font-weight: 800; color: #fff; letter-spacing: 0.04em; }
+  .hero-3d { font-size: 46px; font-weight: 900; line-height: 0.92; letter-spacing: -0.04em; }
+  .hero-red-bar {
+    display: inline-block; margin-top: 6px; padding: 4px 10px;
+    background: #e1251b; color: #fff; font-size: 22px; font-weight: 900;
+  }
+  .metaphor-box {
+    margin-top: 10px; padding: 6px 8px; font-size: 11.5px; color: #e2e8f0;
+    border-left: 2px solid #e1251b; background: rgba(225,37,27,0.1);
+  }
+  .mini-controls { pointer-events: auto; display: flex; flex-direction: column; gap: 6px; }
+  .ctrl-row { display: flex; gap: 6px; }
+  .c-btn {
+    flex: 1; padding: 6px 8px; border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(15,18,24,0.88); color: #f1f5f9; font-size: 11.5px; font-weight: 700;
+    cursor: pointer; font-family: inherit;
+  }
+  .c-btn.on { background: #e1251b; border-color: #e1251b; color: #fff; }
+  .pedal-box {
+    background: rgba(15,18,24,0.88); border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 6px; padding: 6px 8px;
+  }
+  .pedal-head { display: flex; justify-content: space-between; font-size: 11px; color: #cbd5e1; margin-bottom: 4px; }
+  .pedal-head strong { color: #e1251b; }
+  .pedal-slider { width: 100%; accent-color: #e1251b; cursor: pointer; height: 4px; }
+  .detail-strip {
+    position: absolute; top: 18px; right: 18px; max-width: 260px; z-index: 5;
+    background: rgba(11,13,17,0.88); border: 1px solid rgba(255,255,255,0.16);
+    border-top: 2px solid #e1251b; padding: 9px 12px; font-size: 11.5px; color: #d1d5db;
+  }
+  .detail-strip strong { display: block; color: #fff; font-size: 12.5px; margin-bottom: 2px; }
+  .step-bar {
+    position: absolute; left: 244px; right: 18px; bottom: 14px; z-index: 6;
+    display: flex; gap: 6px; pointer-events: none;
+  }
+  .step-pill {
+    flex: 1; background: rgba(11,13,17,0.88); border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 6px; padding: 5px 8px; font-size: 11px; color: #94a3b8;
+    display: flex; align-items: center; gap: 5px; transition: all 0.2s ease;
+  }
+  .step-pill b {
+    width: 16px; height: 16px; border-radius: 3px; background: rgba(255,255,255,0.1);
+    color: #cbd5e1; font-size: 10px; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .step-pill.active { border-color: #e1251b; background: rgba(225,37,27,0.18); color: #fff; }
+  .step-pill.active b { background: #e1251b; color: #fff; }
+</style>
+</head>
+<body>
+<div class="frame" id="frame">
+  <svg class="telemetry-bg" viewBox="0 0 960 520" preserveAspectRatio="xMidYMid slice">
+    <g transform="translate(610, 250)" fill="none" stroke="rgba(255,255,255,0.15)">
+      <circle r="198" stroke-width="1" stroke-dasharray="4 6" />
+      <circle r="142" stroke-width="1" stroke-dasharray="2 5" stroke="rgba(255,255,255,0.1)" />
+      <line x1="-255" y1="0" x2="255" y2="0" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 4" />
+    </g>
+  </svg>
+  <canvas id="gl"></canvas>
+  <div id="labels"></div>
+  <div class="editorial-left">
+    <div>
+      <div class="kicker-row"><span class="num-box">01</span><span class="kicker-name">__SYSTEM_NAME__</span></div>
+      <div class="hero-3d">3D</div>
+      <div class="hero-red-bar">原理演示</div>
+      <div class="metaphor-box"><strong>先校准比喻：</strong>__METAPHOR__</div>
+    </div>
+    <div class="mini-controls">
+      <div class="ctrl-row">
+        <button class="c-btn on" id="btnAction">▶ 自动演示</button>
+        <button class="c-btn" id="btnExplode">🧲 合拢联动</button>
+      </div>
+      <div class="pedal-box">
+        <div class="pedal-head"><span>__SLIDER_LABEL__</span><strong id="pedalVal">0%</strong></div>
+        <input type="range" min="0" max="100" value="0" class="pedal-slider" id="pedalSlider" />
+      </div>
+    </div>
+  </div>
+  <div class="detail-strip"><strong id="detTitle">点击零件查看原理</strong><div id="detDesc">拖拽 360° 旋转 · 拖动左下角滑块实时触发因果联动。</div></div>
+  <div class="step-bar" id="stepBar"></div>
+</div>
+<!-- 实例化此模板时，调用 window.__loadThree(function(){ ... }) 构建 3D 部件与 4 步因果联动 -->
+</body>
+</html>

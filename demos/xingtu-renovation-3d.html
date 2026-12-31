@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>新房装修全流程 · 星图 Skill V2.0</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background-color: #f6f7f9;
+    background-image:
+      linear-gradient(rgba(15,23,42,0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(15,23,42,0.045) 1px, transparent 1px);
+    background-size: 32px 32px;
+    color: #111827;
+    font-family: "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 64px; }
+
+  /* 顶部工业杂志白纸头图 */
+  .hero {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #e1251b;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 10px rgba(15,23,42,0.04);
+  }
+  .hero-top {
+    display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px;
+  }
+  .kicker { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .badge-red {
+    background: #e1251b; color: #fff; font-size: 11px; font-weight: 900;
+    padding: 2px 7px; letter-spacing: 0.05em; border-radius: 3px;
+  }
+  .kicker-sub { font-size: 12.5px; color: #475569; font-weight: 700; }
+  h1 { margin: 0; font-size: 26px; font-weight: 900; letter-spacing: -0.02em; color: #0f172a; }
+  .subtitle { margin: 6px 0 0; font-size: 14px; color: #475569; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn {
+    border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a;
+    padding: 7px 14px; border-radius: 6px; font-size: 12.5px; font-weight: 700;
+    cursor: pointer; font-family: inherit; transition: all 0.15s ease;
+  }
+  .btn:hover { border-color: #e1251b; color: #e1251b; }
+  .btn-primary { background: #e1251b; border-color: #e1251b; color: #fff; }
+  .btn-primary:hover { background: #c81e15; color: #fff; }
+
+  /* 切入点 + 进度条 */
+  .entry-bar {
+    margin-top: 16px; padding: 13px 16px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 4px solid #e1251b;
+    border-radius: 8px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .entry-text strong { color: #991b1b; font-size: 14.5px; }
+  .entry-text p { margin: 3px 0 0; font-size: 13px; color: #334155; }
+  .progress-wrap { min-width: 195px; }
+  .progress-meta { display: flex; justify-content: space-between; font-size: 12px; color: #334155; margin-bottom: 5px; }
+  .progress-track { height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; background: #e1251b; width: 0%; transition: width 0.2s ease; }
+
+  /* 区块标题 */
+  .sec-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin: 26px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
+  }
+  .sec-title { display: flex; align-items: center; gap: 8px; font-size: 16.5px; font-weight: 900; color: #0f172a; }
+  .sec-num { background: #e1251b; color: #fff; font-size: 11px; padding: 2px 7px; font-weight: 900; border-radius: 3px; }
+  .sec-hint { font-size: 12.5px; color: #64748b; }
+
+  /* 第一层：2D 横向阶段路线图 */
+  .roadmap {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px;
+  }
+  .phase-col {
+    background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 13px;
+    box-shadow: 0 1px 4px rgba(15,23,42,0.03);
+  }
+  .phase-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px dashed #cbd5e1;
+  }
+  .phase-name { font-size: 14px; font-weight: 900; color: #0f172a; }
+  .phase-tag { font-size: 11px; color: #e1251b; font-weight: 900; }
+  .phase-goal { font-size: 12px; color: #475569; margin: 0 0 10px; }
+  .mini-node {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 8px 10px; margin-bottom: 6px; border-radius: 6px;
+    background: #f8fafc; border: 1px solid #e2e8f0; cursor: pointer;
+    font-size: 13px; font-weight: 700; color: #1e293b; transition: all 0.15s;
+  }
+  .mini-node:hover { border-color: #e1251b; background: #fff; color: #0f172a; }
+  .mini-node.is-entry { border-color: #e1251b; background: #fef2f2; color: #991b1b; }
+  .mini-node.is-done { opacity: 0.52; text-decoration: line-through; }
+  .pill-mini {
+    font-size: 10.5px; padding: 2px 6px; border-radius: 4px; font-weight: 800;
+    background: #e2e8f0; color: #334155; white-space: nowrap;
+  }
+  .pill-mini.red { background: #e1251b; color: #fff; }
+
+  /* 第二层：可勾选核心知识文档列表 */
+  .doc-list { display: flex; flex-direction: column; gap: 10px; }
+  .doc-card {
+    background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px;
+    padding: 15px 18px; transition: border-color 0.15s;
+    box-shadow: 0 1px 4px rgba(15,23,42,0.03);
+  }
+  .doc-card.highlight { border-color: #e1251b; box-shadow: 0 0 0 2px rgba(225,37,27,0.18); }
+  .doc-card.done { background: #f8fafc; opacity: 0.68; }
+  .doc-top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .doc-check-wrap { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .doc-check { width: 18px; height: 18px; accent-color: #e1251b; cursor: pointer; }
+  .doc-name { font-size: 16px; font-weight: 900; color: #0f172a; }
+  .doc-badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .doc-summary { margin: 8px 0 11px 28px; font-size: 14px; color: #1e293b; }
+  .doc-grid {
+    margin-left: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px;
+  }
+  .doc-box {
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 9px 12px; font-size: 12.5px; color: #334155;
+  }
+  .doc-box strong { display: block; font-size: 12px; margin-bottom: 3px; color: #0f172a; }
+  .doc-box.pitfall { background: #fff5f5; border-color: #fecaca; border-left: 3px solid #e1251b; }
+  .doc-box.pitfall strong { color: #b91c1c; }
+  .doc-box.action { background: #f8fafc; border-left: 3px solid #0f172a; }
+  .cx-link {
+    border: 1px solid #fca5a5; background: #fef2f2; color: #b91c1c;
+    font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 5px; cursor: pointer; font-family: inherit;
+  }
+  .cx-link:hover { background: #e1251b; border-color: #e1251b; color: #fff; }
+
+  /* 第三层：关联机制表 */
+  .filter-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .f-btn {
+    border: 1px solid #cbd5e1; background: #ffffff; color: #334155;
+    font-size: 12px; font-weight: 700; padding: 4px 11px; border-radius: 5px; cursor: pointer; font-family: inherit;
+  }
+  .f-btn.active { background: #e1251b; border-color: #e1251b; color: #fff; }
+  .edge-table {
+    width: 100%; border-collapse: collapse; background: #ffffff;
+    border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; font-size: 13px;
+    box-shadow: 0 1px 4px rgba(15,23,42,0.03);
+  }
+  .edge-table th, .edge-table td {
+    padding: 10px 14px; text-align: left; border-bottom: 1px solid #e2e8f0; color: #1e293b;
+  }
+  .edge-table th { background: #f1f5f9; color: #334155; font-weight: 800; font-size: 12px; }
+  .edge-type {
+    display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11.5px; font-weight: 800;
+    background: #e2e8f0; color: #1e293b;
+  }
+  .edge-type.pitfall_link { background: #fee2e2; color: #b91c1c; }
+  .edge-type.prerequisite { background: #0f172a; color: #ffffff; }
+
+  .toast {
+    position: fixed; right: 20px; bottom: 20px; z-index: 99;
+    background: #0f172a; color: #fff; padding: 9px 15px; border-radius: 6px;
+    font-size: 12.5px; font-weight: 800; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="kicker">
+          <span class="badge-red">XINGTU V2.0</span>
+          <span class="kicker-sub" id="metaStats">全局知识地图 · 四层可勾选学习文档</span>
+        </div>
+        <h1 id="pageTitle">新房装修全流程</h1>
+        <p class="subtitle" id="pageSub"></p>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="btnCopyMd">📋 一键复制完整 Markdown</button>
+        <button class="btn" id="btnResetCheck">重置勾选</button>
+      </div>
+    </div>
+    <div class="entry-bar">
+      <div class="entry-text">
+        <strong id="entryHead"></strong>
+        <p id="entryReason"></p>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span>学习勾选进度</span>
+          <strong id="progText">0 / 0</strong>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 第一层：全局阶段路线图 -->
+  <div class="sec-head">
+    <div class="sec-title"><span class="sec-num">01</span>全局阶段路线图</div>
+    <span class="sec-hint">点击任意卡片，直接跳到下方文档详情</span>
+  </div>
+  <div class="roadmap" id="roadmap"></div>
+
+  <!-- 第二层：可勾选核心知识文档列表 -->
+  <div class="sec-head">
+    <div class="sec-title"><span class="sec-num">02</span>核心知识清单（可勾选照着学）</div>
+    <span class="sec-hint">勾选进度自动保存在本机浏览器</span>
+  </div>
+  <div class="doc-list" id="docList"></div>
+
+  <!-- 第三层：知识点关联机制 -->
+  <div class="sec-head">
+    <div class="sec-title"><span class="sec-num">03</span>知识点关联机制</div>
+    <div class="filter-row" id="edgeFilters">
+      <button class="f-btn active" data-type="all">全部</button>
+      <button class="f-btn" data-type="prerequisite">前置依赖</button>
+      <button class="f-btn" data-type="pitfall_link">避坑关联</button>
+      <button class="f-btn" data-type="builds_on">进阶延伸</button>
+      <button class="f-btn" data-type="contrast">易混对比</button>
+    </div>
+  </div>
+  <table class="edge-table">
+    <thead>
+      <tr><th>起点概念</th><th>关系类型</th><th>关联机制说明</th><th>指向概念</th></tr>
+    </thead>
+    <tbody id="edgeBody"></tbody>
+  </table>
+</div>
+
+<div class="toast" id="toast">已复制到剪贴板</div>
+
+<script>
+(function() {
+  const DATA = {"title": "新房装修全流程", "subtitle": "从「水电改造、全包半包」两个零碎词出发，自动补全量房避坑、施工顺序与最省钱路径", "domain": "生活实战 · 装修防坑星图", "user_seeds": ["水电改造", "全包半包"], "entry_recommendation": {"node_id": "n_measure", "headline": "最省力切入点：先量房出清单、锁死总预算，再谈全包半包", "reason": "90% 装修超支不是主材买贵了，而是没拿自己房子的精确尺寸和分项预算就去听装修公司报价。"}, "phases": [{"id": 1, "name": "阶段 1 · 定盘子（量房/预算/方式）", "goal": "算清总账、先防合同与增项大坑"}, {"id": 2, "name": "阶段 2 · 隐蔽工程（拆改/水电/防水）", "goal": "埋在墙地里的工程绝不能返工"}, {"id": 3, "name": "阶段 3 · 面子工程（泥瓦/木工/油漆）", "goal": "把控平整度、收口和耐看度"}, {"id": 4, "name": "阶段 4 · 安装入住（主材/软装/验收）", "goal": "按顺序进场、环保达标稳入住"}], "nodes": [{"id": "n_root", "name": "新房装修全流程", "level": 0, "phase": 1, "summary": "以「预算可控、隐蔽零返工、工序不打架」为目标的完整家庭装修系统。", "why": "装修涉及 20+ 工种交叉施工，没有全局施工顺序图，错一步就可能砸墙返工。", "pitfall": "想到哪买到哪，结果橱柜、门洞、插座尺寸全对不上。", "action": "先把 4 个阶段的目标截图存手机，按阶段逐一通关，不跨阶段焦虑。", "fan_in": 0, "fan_out": 6, "leverage": 6, "chengxiang_prompt": "/chengxiang 把「新房装修全流程 - 新房装修全流程」做成可 360° 旋转和爆炸拆解的 3D 立体交互图解", "pos_galaxy": [0.0, 0.0, 0.0], "pos_steps": [0.0, 3.1, 0.0]}, {"id": "n_measure", "name": "量房与预算盘点", "level": 1, "phase": 1, "summary": "精确测量套内面积、梁柱门洞与管位，按硬装/定制/家电/软装拆分总预算。", "why": "这是整套装修性价比最高的第一脚：拿着精确尺寸表去比价，销售一眼不敢乱报虚高价。", "pitfall": "把全部存款都算进硬装，忘了预留 15% 应急金和家电软装钱。", "action": "花 30 分钟画张带精确尺寸的户型草图，写下「硬装绝对上限金额」。", "fan_in": 1, "fan_out": 2, "leverage": 3, "chengxiang_prompt": "/chengxiang 把「新房装修全流程 - 量房与预算盘点」做成可 360° 旋转和爆炸拆解的 3D 立体交互图解", "pos_galaxy": [3.15, 0.61, 1.15], "pos_steps": [2.4, 1.5, 0.0]}, {"id": "n_mode", "name": "全包 vs 半包", "level": 1, "phase": 1, "from_user": true, "summary": "决定「辅材+人工」与「瓷砖地板洁具等主材」分别由谁采购、谁兜底。", "why": "你原本知道的关键词之一：选错承包方式，要么被全包套餐疯狂增项，要么半包累到崩溃。", "pitfall": "轻信「低价全包拎包入住」，签完合同才发现水电、拆改、美缝全是高价增项。", "action": "上班族优先选「半包（公司出人工辅材，自己挑主材）」或「闭口合同清单式全包」。", "chengxiang_prompt": "/chengxiang 把「装修全包 vs 半包 vs 清包的费用流向与风险对比」做成 3D 立体天平对比模型", "fan_in": 2, "fan_out": 1, "leverage": 3, "pos_galaxy": [0.58, 0.32, 3.3], "pos_steps": [0.0, 1.5, 2.4]}, {"id": "n_layout", "name": "平面布局与动线", "level": 2, "phase": 1, "summary": "先敲定所有大件家具、家电位置和开关门方向，再决定拆哪面墙、留多少插座。", "why": "平面图是后面水电、定制柜、木工共同的「总图纸」。", "pitfall": "还没想好冰箱、洗烘套装尺寸就进场水电，后期根本塞不进去。", "action": "把冰箱、沙发、床、洗衣机的真实长宽高先标进户型图。", "fan_in": 1, "fan_out": 2, "leverage": 3, "chengxiang_prompt": "/chengxiang 把「新房装修全流程 - 平面布局与动线」做成可 360° 旋转和爆炸拆解的 3D 立体交互图解", "pos_galaxy": [5.71, -0.81, -1.01], "pos_steps": [-2.4, 1.5, 0.0]}, {"id": "n_contract", "name": "报价审核与合同", "level": 2, "phase": 1, "summary": "逐项核对工程量、品牌型号、工期违约金和「增项不超过 5%」红线条款。", "why": "所有装修纠纷的 80% 都在签字那一刻埋下了雷。", "pitfall": "报价单只写「按实际发生结算」和「国标一线品牌」，不写具体型号和单价。", "action": "坚持签「按节点验收后付款」，尾款至少留 10% 到全部完工验收后付。", "fan_in": 1, "fan_out": 1, "leverage": 2, "chengxiang_prompt": "/chengxiang 把「新房装修全流程 - 报价审核与合同」做成可 360° 旋转和爆炸拆解的 3D 立体交互图解", "pos_galaxy": [1.0, -1.34, 5.71], "pos_steps": [-0.0, 1.5, -2.4]}, {"id": "n_demo", "name": "主体拆改与砌墙", "level": 1, "phase": 2, "summary": "拆除允许改动的非承重墙、新建隔墙、包立管并清理建渣。", "why": "改变空间格局的第一道实操工序，必须严守承重结构安全红线。", "pitfall": "私拆承重墙或剪力墙被物业叫停罚款；新砌墙不植筋挂网导致后期开裂。", "action": "开工前先找物业拿原始结构图，把承重墙全部用红笔打叉禁止触碰。", "fan_in": 2, "fan_out": 1, "leverage": 3, "chengxiang_prompt": "/chengxiang 把「新房装修全流程 - 主体拆改与砌墙」做成可 360° 旋转和爆炸拆解的 3D 立体交互图解", "pos_galaxy": [-2.57, -0.94, 2.15], "pos_steps": [2.86, -0.05, 1.75]}, {"id": "n_water_elec", "name": "水电改造", "level": 1, "phase": 2, "from_user": true, "summary": "重新布置强弱电回路、冷热水管、排水管与全屋开关插座点位。", "why": "你原本最关心的隐蔽工程之王！埋进墙地后极难返工，也是最容易被做大增项的环节。", "pitfall": "被忽悠做全屋「横平竖直」多绕 40% 管线；厨卫空调未单独走 4 平方专线。", "action": "按「点对点活线工艺」施工，封槽前给每一面墙拍高清全景留底图。", "chengxiang_prompt": "/chengxiang 把「家庭装修水电改造的强弱电回路、冷热水管与排水坡度」做成 3D 透视墙体拆解模型", "fan_in": 4, "fan_out": 1, "leverage": 5, "pos_galaxy": [-3.15, 0.61, -1.15], "pos_steps": [-2.94, -0.05, 1.6]}, {"id": "n_waterproof", "name": "防水与闭水试验", "level": 2, "phase": 2, "summary": "卫生间、阳台、厨房涂刷墙刚地柔防水涂料，并做 48 小时蓄水检漏。", "why": "一旦漏水到楼下邻居天花板，赔钱又砸砖，成本是做防水的 20 倍。", "pitfall": "只刷一遍草草了事，或者没去楼下邻居家天花板亲自看有没有渗水。", "action": "闭水 48 小时后，亲自敲楼下邻居家门，拍下干爽顶面照片再退水。", "fan_in": 1, "fan_out": 1, "leverage": 2, "chengxiang_prompt": "/chengxiang 把「新房装修全流程 - 防水与闭水试验」做成可 360° 旋转和爆炸拆解的 3D 立体交互图解", "pos_galaxy": [-5.45, -2.06, -1.99], "pos_steps": [0.09, -0.05, -3.35]}, {"id": "n_tiling", "name": "泥瓦贴砖与找平", "level": 1, "phase": 3, "summary": "全屋瓷砖铺贴、地面自流平找平、窗台石与门槛石安装。", "why": "决定全屋方正度、排水坡度（不积水）以及后续定制柜能不能贴墙无缝安装。", "pitfall": "墙面不垂直（阴阳角误差大），导致衣柜装上后留出丑陋的大缝；瓷砖大面积空鼓。", "action": "贴完砖拿空鼓锤逐块敲四角，重点盯厨卫地漏是否是全场最低点。", "fan_in": 2, "fan_out": 2, "leverage": 4, "chengxiang_prompt": "/chengxiang 把「新房装修全流程 - 泥瓦贴砖与找平」做成可 360° 旋转和爆炸拆解的 3D 立体交互图解", "pos_galaxy": [-0.58, 0.32, -3.3], "pos_steps": [1.95, -1.6, 3.83]}, {"id": "n_carpentry", "name": "木工吊顶与基层", "level": 2, "phase": 3, "summary": "制作轻钢龙骨石膏板吊顶、窗帘盒、空调风口与电视背景墙打底。", "why": "克制繁杂造型、把钱花在防开裂工艺上，最省钱还显高级。", "pitfall": "吊顶转角不做 L 型整板（7 字拐角），住半年转角必开裂。", "action": "尽量做双眼皮边吊或不吊顶，省下上万元还不压层高。", "fan_in": 1, "fan_out": 1, "leverage": 2, "chengxiang_prompt": "/chengxiang 把「新房装修全流程 - 木工吊顶与基层」做成可 360° 旋转和爆炸拆解的 3D 立体交互图解", "pos_galaxy": [-1.0, -1.56, -5.71], "pos_steps": [-4.29, -1.6, -0.23]}, {"id": "n_paint", "name": "油漆腻子与涂装", "level": 2, "phase": 3, "summary": "墙面挂网防裂、刮 2–3 遍耐水腻子、精细打磨并刷底漆与两遍面漆。", "why": "占全屋视觉面积 70% 以上，灯光一打墙面波浪纹无处遁形。", "pitfall": "没用强光手电照墙就验收，装完射灯才发现墙面像月球表面坑洼。", "action": "打磨完晚上带强光手电贴墙斜照检查平整度，选耐水腻子防潮不脱落。", "fan_in": 1, "fan_out": 1, "leverage": 2, "chengxiang_prompt": "/chengxiang 把「新房装修全流程 - 油漆腻子与涂装」做成可 360° 旋转和爆炸拆解的 3D 立体交互图解", "pos_galaxy": [6.25, 0.61, 2.28], "pos_steps": [2.34, -1.6, -3.61]}, {"id": "n_custom", "name": "全屋定制复尺安装", "level": 1, "phase": 4, "summary": "瓷砖木工完成后二次精准复尺，定制橱柜、衣柜、浴室柜并现场安装收口。", "why": "全屋预算占比最大块，生产周期长达 30–45 天，必须提前卡好时间线。", "pitfall": "轻信「低价投影面积」，被五金件、抽屉、拉直器、见光板加价翻倍。", "action": "水电阶段就要定橱柜初测，贴完砖立刻约复尺下单，合同写死五金品牌与环保等级（ENF）。", "fan_in": 2, "fan_out": 1, "leverage": 3, "chengxiang_prompt": "/chengxiang 把「新房装修全流程 - 全屋定制复尺安装」做成可 360° 旋转和爆炸拆解的 3D 立体交互图解", "pos_galaxy": [2.57, -0.94, -2.15], "pos_steps": [-0.42, -3.15, 5.23]}, {"id": "n_install", "name": "主材与软装进场", "level": 2, "phase": 4, "summary": "按「地板 → 室内门 → 定制柜 → 开关灯具洁具 → 窗帘家具」顺序进场安装。", "why": "顺序一乱，后进场的工人极易磕碰刮花先装好的地板和墙面。", "pitfall": "先装了木地板再装柜子却没铺厚保护膜，地板被砸出满地坑。", "action": "先装完所有粉尘类大件，再集中做一次深度开荒保洁，最后进窗帘和软装。", "fan_in": 2, "fan_out": 1, "leverage": 3, "chengxiang_prompt": "/chengxiang 把「新房装修全流程 - 主材与软装进场」做成可 360° 旋转和爆炸拆解的 3D 立体交互图解", "pos_galaxy": [4.45, -0.95, -3.72], "pos_steps": [-4.32, -3.15, -2.98]}, {"id": "n_accept", "name": "竣工验收与通风", "level": 2, "phase": 4, "summary": "逐项核验电路通断、排水通畅、柜门五金，并科学通风除甲醛后稳稳入住。", "why": "把问题全暴露在付最后一笔尾款之前，入住后少 90% 维修扯皮。", "pitfall": "买一堆智商税除醛炭包却不开窗通风；没测插座相位就直接付清尾款。", "action": "花 20 块钱买一个「相位检测仪」插遍全屋每个插座，再开窗对流通风。", "fan_in": 1, "fan_out": 0, "leverage": 1, "chengxiang_prompt": "/chengxiang 把「新房装修全流程 - 竣工验收与通风」做成可 360° 旋转和爆炸拆解的 3D 立体交互图解", "pos_galaxy": [3.72, 1.87, 4.45], "pos_steps": [4.74, -3.15, -2.26]}], "edges": [{"source": "n_root", "target": "n_measure", "type": "builds_on", "label": "第一步定总盘"}, {"source": "n_root", "target": "n_mode", "type": "builds_on", "label": "选合作方式"}, {"source": "n_root", "target": "n_demo", "type": "builds_on", "label": "隐蔽工程起点"}, {"source": "n_root", "target": "n_water_elec", "type": "builds_on", "label": "最核心隐蔽项"}, {"source": "n_root", "target": "n_tiling", "type": "builds_on", "label": "面子工程主力"}, {"source": "n_root", "target": "n_custom", "type": "builds_on", "label": "最大笔主材"}, {"source": "n_measure", "target": "n_layout", "type": "prerequisite", "label": "尺寸决定布局"}, {"source": "n_measure", "target": "n_mode", "type": "prerequisite", "label": "预算决定全半包"}, {"source": "n_mode", "target": "n_contract", "type": "prerequisite", "label": "锁定增项条款"}, {"source": "n_layout", "target": "n_demo", "type": "prerequisite", "label": "按图拆改砌墙"}, {"source": "n_layout", "target": "n_water_elec", "type": "pitfall_link", "label": "定家具才定插座"}, {"source": "n_contract", "target": "n_water_elec", "type": "pitfall_link", "label": "防按米恶意增项"}, {"source": "n_demo", "target": "n_water_elec", "type": "prerequisite", "label": "墙改完进水电"}, {"source": "n_water_elec", "target": "n_waterproof", "type": "prerequisite", "label": "封槽后刷防水"}, {"source": "n_waterproof", "target": "n_tiling", "type": "pitfall_link", "label": "闭水合格再贴砖"}, {"source": "n_tiling", "target": "n_carpentry", "type": "builds_on", "label": "泥木工序衔接"}, {"source": "n_tiling", "target": "n_custom", "type": "pitfall_link", "label": "墙直柜才无缝"}, {"source": "n_carpentry", "target": "n_paint", "type": "prerequisite", "label": "吊顶完再刮腻子"}, {"source": "n_paint", "target": "n_install", "type": "prerequisite", "label": "干透再装主材"}, {"source": "n_custom", "target": "n_install", "type": "prerequisite", "label": "按序进场防磕碰"}, {"source": "n_install", "target": "n_accept", "type": "prerequisite", "label": "装完逐项验尾款"}], "stats": {"node_count": 14, "edge_count": 21, "phase_count": 4, "hub_node": "水电改造"}};
+  const STORAGE_KEY = 'xingtu_v2_done_' + (DATA.title || 'default');
+  let doneSet = new Set();
+  try {
+    doneSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+  } catch (e) {}
+
+  const nodeMap = {};
+  (DATA.nodes || []).forEach(n => { nodeMap[n.id] = n; });
+  const entryId = DATA.entry_recommendation ? DATA.entry_recommendation.node_id : '';
+  const typeLabel = {
+    prerequisite: '前置依赖',
+    pitfall_link: '避坑关联',
+    builds_on: '进阶延伸',
+    contrast: '易混对比'
+  };
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._tid);
+    t._tid = setTimeout(() => t.classList.remove('show'), 1800);
+  }
+
+  function saveDone() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(doneSet))); } catch (e) {}
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const learnNodes = DATA.nodes.filter(n => n.level > 0);
+    const total = learnNodes.length;
+    const count = learnNodes.filter(n => doneSet.has(n.id)).length;
+    document.getElementById('progText').textContent = count + ' / ' + total;
+    document.getElementById('progFill').style.width = (total ? Math.round((count / total) * 100) : 0) + '%';
+    document.querySelectorAll('[data-mini-id]').forEach(el => {
+      el.classList.toggle('is-done', doneSet.has(el.dataset.miniId));
+    });
+    document.querySelectorAll('[data-card-id]').forEach(el => {
+      el.classList.toggle('done', doneSet.has(el.dataset.cardId));
+    });
+  }
+
+  // 头部信息
+  document.getElementById('pageTitle').textContent = DATA.title || '星图知识地图';
+  document.getElementById('pageSub').textContent = DATA.subtitle || DATA.summary || '';
+  if (DATA.stats) {
+    document.getElementById('metaStats').textContent =
+      '共 ' + DATA.stats.node_count + ' 个核心节点 · ' + DATA.stats.edge_count + ' 条关联机制 · 核心枢纽：' + DATA.stats.hub_node;
+  }
+  if (DATA.entry_recommendation) {
+    document.getElementById('entryHead').textContent = '🎯 ' + DATA.entry_recommendation.headline;
+    document.getElementById('entryReason').textContent = DATA.entry_recommendation.reason;
+  }
+
+  // 第一层：2D 横向阶段路线图
+  const roadmapEl = document.getElementById('roadmap');
+  const phases = DATA.phases || [];
+  phases.forEach(ph => {
+    const col = document.createElement('div');
+    col.className = 'phase-col';
+    const phNodes = DATA.nodes.filter(n => n.level > 0 && n.phase === ph.id);
+    col.innerHTML =
+      '<div class="phase-head"><span class="phase-name">' + ph.name + '</span><span class="phase-tag">PHASE 0' + ph.id + '</span></div>' +
+      (ph.goal ? '<p class="phase-goal">' + ph.goal + '</p>' : '');
+    phNodes.forEach(n => {
+      const item = document.createElement('div');
+      item.className = 'mini-node' + (n.id === entryId ? ' is-entry' : '');
+      item.dataset.miniId = n.id;
+      const badge = n.id === entryId
+        ? '<span class="pill-mini red">推荐起点</span>'
+        : (n.from_user ? '<span class="pill-mini">你提到的</span>' : '<span class="pill-mini">L' + n.level + '</span>');
+      item.innerHTML = '<span>' + n.name + '</span>' + badge;
+      item.addEventListener('click', () => {
+        const target = document.getElementById('card-' + n.id);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          document.querySelectorAll('.doc-card').forEach(c => c.classList.remove('highlight'));
+          target.classList.add('highlight');
+        }
+      });
+      col.appendChild(item);
+    });
+    roadmapEl.appendChild(col);
+  });
+
+  // 第二层：可勾选核心知识文档列表
+  const docListEl = document.getElementById('docList');
+  const orderedNodes = DATA.nodes.filter(n => n.level > 0).sort((a, b) => (a.phase - b.phase) || (a.level - b.level));
+  orderedNodes.forEach(n => {
+    const card = document.createElement('div');
+    card.className = 'doc-card';
+    card.id = 'card-' + n.id;
+    card.dataset.cardId = n.id;
+    const checked = doneSet.has(n.id) ? 'checked' : '';
+    const phObj = phases.find(p => p.id === n.phase);
+    const phLabel = phObj ? phObj.name : ('阶段 ' + n.phase);
+
+    card.innerHTML =
+      '<div class="doc-top">' +
+        '<label class="doc-check-wrap">' +
+          '<input type="checkbox" class="doc-check" ' + checked + ' />' +
+          '<span class="doc-name">' + n.name + '</span>' +
+        '</label>' +
+        '<div class="doc-badges">' +
+          '<span class="pill-mini">' + phLabel + '</span>' +
+          (n.id === entryId ? '<span class="pill-mini red">最省力切入点</span>' : '') +
+          (n.from_user ? '<span class="pill-mini">你的原始词</span>' : '') +
+          '<button class="cx-link" type="button">交给成象 3D 拆解 →</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="doc-summary">' + n.summary + '</div>' +
+      '<div class="doc-grid">' +
+        '<div class="doc-box pitfall"><strong>🚨 新手必避坑</strong>' + (n.pitfall || '') + '</div>' +
+        '<div class="doc-box action"><strong>⚡ 当下最小行动</strong>' + (n.action || '') + '</div>' +
+      '</div>';
+
+    card.querySelector('.doc-check').addEventListener('change', (e) => {
+      if (e.target.checked) doneSet.add(n.id);
+      else doneSet.delete(n.id);
+      saveDone();
+    });
+    card.querySelector('.cx-link').addEventListener('click', () => {
+      navigator.clipboard.writeText(n.chengxiang_prompt || ('/chengxiang ' + n.name))
+        .then(() => showToast('已复制成象 3D 拆解指令，直接粘贴给 AI 即可'))
+        .catch(() => showToast(n.chengxiang_prompt || n.name));
+    });
+    docListEl.appendChild(card);
+  });
+
+  // 第三层：关联机制表
+  function renderEdges(filterType) {
+    const tbody = document.getElementById('edgeBody');
+    tbody.innerHTML = '';
+    (DATA.edges || []).forEach(e => {
+      if (filterType !== 'all' && e.type !== filterType) return;
+      const s = nodeMap[e.source], t = nodeMap[e.target];
+      if (!s || !t) return;
+      const tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td><strong>' + s.name + '</strong></td>' +
+        '<td><span class="edge-type ' + e.type + '">' + (typeLabel[e.type] || e.type) + '</span></td>' +
+        '<td>' + (e.label || '') + '</td>' +
+        '<td><strong>' + t.name + '</strong></td>';
+      tbody.appendChild(tr);
+    });
+  }
+  renderEdges('all');
+
+  document.querySelectorAll('#edgeFilters .f-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#edgeFilters .f-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderEdges(btn.dataset.type);
+    });
+  });
+
+  // 一键复制完整 Markdown 文档
+  document.getElementById('btnCopyMd').addEventListener('click', () => {
+    const lines = [];
+    lines.push('# ' + (DATA.title || '星图知识地图'));
+    if (DATA.entry_recommendation) {
+      lines.push('\n> 🎯 **' + DATA.entry_recommendation.headline + '**：' + DATA.entry_recommendation.reason);
+    }
+    lines.push('\n## 一、四阶段核心知识清单\n');
+    phases.forEach(ph => {
+      lines.push('### ' + ph.name + (ph.goal ? '（' + ph.goal + '）' : ''));
+      DATA.nodes.filter(n => n.level > 0 && n.phase === ph.id).forEach(n => {
+        const mark = doneSet.has(n.id) ? 'x' : ' ';
+        lines.push('- [' + mark + '] **' + n.name + '**：' + n.summary);
+        if (n.pitfall) lines.push('  - 🚨 避坑：' + n.pitfall);
+        if (n.action) lines.push('  - ⚡ 行动：' + n.action);
+      });
+      lines.push('');
+    });
+    lines.push('## 二、知识点关联机制\n');
+    (DATA.edges || []).forEach(e => {
+      const s = nodeMap[e.source], t = nodeMap[e.target];
+      if (s && t) lines.push('- **' + s.name + '** →（' + (typeLabel[e.type] || e.type) + '：' + (e.label || '') + '）→ **' + t.name + '**');
+    });
+    navigator.clipboard.writeText(lines.join('\n'))
+      .then(() => showToast('已复制完整 Markdown 学习文档，可直接粘贴到飞书/Notion'))
+      .catch(() => showToast('复制失败，请手动选中复制'));
+  });
+
+  document.getElementById('btnResetCheck').addEventListener('click', () => {
+    doneSet.clear();
+    document.querySelectorAll('.doc-check').forEach(c => { c.checked = false; });
+    saveDone();
+    showToast('已重置全部勾选状态');
+  });
+
+  updateProgress();
+})();
+</script>
+</body>
+</html>

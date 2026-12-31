@@ -1,0 +1,186 @@
+{
+  "title": "新房装修全流程",
+  "subtitle": "从「水电改造、全包半包」两个零碎词出发，自动补全量房避坑、施工顺序与最省钱路径",
+  "domain": "生活实战 · 装修防坑星图",
+  "user_seeds": ["水电改造", "全包半包"],
+  "entry_recommendation": {
+    "node_id": "n_measure",
+    "headline": "最省力切入点：先量房出清单、锁死总预算，再谈全包半包",
+    "reason": "90% 装修超支不是主材买贵了，而是没拿自己房子的精确尺寸和分项预算就去听装修公司报价。"
+  },
+  "phases": [
+    { "id": 1, "name": "阶段 1 · 定盘子（量房/预算/方式）", "goal": "算清总账、先防合同与增项大坑" },
+    { "id": 2, "name": "阶段 2 · 隐蔽工程（拆改/水电/防水）", "goal": "埋在墙地里的工程绝不能返工" },
+    { "id": 3, "name": "阶段 3 · 面子工程（泥瓦/木工/油漆）", "goal": "把控平整度、收口和耐看度" },
+    { "id": 4, "name": "阶段 4 · 安装入住（主材/软装/验收）", "goal": "按顺序进场、环保达标稳入住" }
+  ],
+  "nodes": [
+    {
+      "id": "n_root",
+      "name": "新房装修全流程",
+      "level": 0,
+      "phase": 1,
+      "summary": "以「预算可控、隐蔽零返工、工序不打架」为目标的完整家庭装修系统。",
+      "why": "装修涉及 20+ 工种交叉施工，没有全局施工顺序图，错一步就可能砸墙返工。",
+      "pitfall": "想到哪买到哪，结果橱柜、门洞、插座尺寸全对不上。",
+      "action": "先把 4 个阶段的目标截图存手机，按阶段逐一通关，不跨阶段焦虑。"
+    },
+    {
+      "id": "n_measure",
+      "name": "量房与预算盘点",
+      "level": 1,
+      "phase": 1,
+      "summary": "精确测量套内面积、梁柱门洞与管位，按硬装/定制/家电/软装拆分总预算。",
+      "why": "这是整套装修性价比最高的第一脚：拿着精确尺寸表去比价，销售一眼不敢乱报虚高价。",
+      "pitfall": "把全部存款都算进硬装，忘了预留 15% 应急金和家电软装钱。",
+      "action": "花 30 分钟画张带精确尺寸的户型草图，写下「硬装绝对上限金额」。"
+    },
+    {
+      "id": "n_mode",
+      "name": "全包 vs 半包",
+      "level": 1,
+      "phase": 1,
+      "from_user": true,
+      "summary": "决定「辅材+人工」与「瓷砖地板洁具等主材」分别由谁采购、谁兜底。",
+      "why": "你原本知道的关键词之一：选错承包方式，要么被全包套餐疯狂增项，要么半包累到崩溃。",
+      "pitfall": "轻信「低价全包拎包入住」，签完合同才发现水电、拆改、美缝全是高价增项。",
+      "action": "上班族优先选「半包（公司出人工辅材，自己挑主材）」或「闭口合同清单式全包」。",
+      "chengxiang_prompt": "/chengxiang 把「装修全包 vs 半包 vs 清包的费用流向与风险对比」做成 3D 立体天平对比模型"
+    },
+    {
+      "id": "n_layout",
+      "name": "平面布局与动线",
+      "level": 2,
+      "phase": 1,
+      "summary": "先敲定所有大件家具、家电位置和开关门方向，再决定拆哪面墙、留多少插座。",
+      "why": "平面图是后面水电、定制柜、木工共同的「总图纸」。",
+      "pitfall": "还没想好冰箱、洗烘套装尺寸就进场水电，后期根本塞不进去。",
+      "action": "把冰箱、沙发、床、洗衣机的真实长宽高先标进户型图。"
+    },
+    {
+      "id": "n_contract",
+      "name": "报价审核与合同",
+      "level": 2,
+      "phase": 1,
+      "summary": "逐项核对工程量、品牌型号、工期违约金和「增项不超过 5%」红线条款。",
+      "why": "所有装修纠纷的 80% 都在签字那一刻埋下了雷。",
+      "pitfall": "报价单只写「按实际发生结算」和「国标一线品牌」，不写具体型号和单价。",
+      "action": "坚持签「按节点验收后付款」，尾款至少留 10% 到全部完工验收后付。"
+    },
+    {
+      "id": "n_demo",
+      "name": "主体拆改与砌墙",
+      "level": 1,
+      "phase": 2,
+      "summary": "拆除允许改动的非承重墙、新建隔墙、包立管并清理建渣。",
+      "why": "改变空间格局的第一道实操工序，必须严守承重结构安全红线。",
+      "pitfall": "私拆承重墙或剪力墙被物业叫停罚款；新砌墙不植筋挂网导致后期开裂。",
+      "action": "开工前先找物业拿原始结构图，把承重墙全部用红笔打叉禁止触碰。"
+    },
+    {
+      "id": "n_water_elec",
+      "name": "水电改造",
+      "level": 1,
+      "phase": 2,
+      "from_user": true,
+      "summary": "重新布置强弱电回路、冷热水管、排水管与全屋开关插座点位。",
+      "why": "你原本最关心的隐蔽工程之王！埋进墙地后极难返工，也是最容易被做大增项的环节。",
+      "pitfall": "被忽悠做全屋「横平竖直」多绕 40% 管线；厨卫空调未单独走 4 平方专线。",
+      "action": "按「点对点活线工艺」施工，封槽前给每一面墙拍高清全景留底图。",
+      "chengxiang_prompt": "/chengxiang 把「家庭装修水电改造的强弱电回路、冷热水管与排水坡度」做成 3D 透视墙体拆解模型"
+    },
+    {
+      "id": "n_waterproof",
+      "name": "防水与闭水试验",
+      "level": 2,
+      "phase": 2,
+      "summary": "卫生间、阳台、厨房涂刷墙刚地柔防水涂料，并做 48 小时蓄水检漏。",
+      "why": "一旦漏水到楼下邻居天花板，赔钱又砸砖，成本是做防水的 20 倍。",
+      "pitfall": "只刷一遍草草了事，或者没去楼下邻居家天花板亲自看有没有渗水。",
+      "action": "闭水 48 小时后，亲自敲楼下邻居家门，拍下干爽顶面照片再退水。"
+    },
+    {
+      "id": "n_tiling",
+      "name": "泥瓦贴砖与找平",
+      "level": 1,
+      "phase": 3,
+      "summary": "全屋瓷砖铺贴、地面自流平找平、窗台石与门槛石安装。",
+      "why": "决定全屋方正度、排水坡度（不积水）以及后续定制柜能不能贴墙无缝安装。",
+      "pitfall": "墙面不垂直（阴阳角误差大），导致衣柜装上后留出丑陋的大缝；瓷砖大面积空鼓。",
+      "action": "贴完砖拿空鼓锤逐块敲四角，重点盯厨卫地漏是否是全场最低点。"
+    },
+    {
+      "id": "n_carpentry",
+      "name": "木工吊顶与基层",
+      "level": 2,
+      "phase": 3,
+      "summary": "制作轻钢龙骨石膏板吊顶、窗帘盒、空调风口与电视背景墙打底。",
+      "why": "克制繁杂造型、把钱花在防开裂工艺上，最省钱还显高级。",
+      "pitfall": "吊顶转角不做 L 型整板（7 字拐角），住半年转角必开裂。",
+      "action": "尽量做双眼皮边吊或不吊顶，省下上万元还不压层高。"
+    },
+    {
+      "id": "n_paint",
+      "name": "油漆腻子与涂装",
+      "level": 2,
+      "phase": 3,
+      "summary": "墙面挂网防裂、刮 2–3 遍耐水腻子、精细打磨并刷底漆与两遍面漆。",
+      "why": "占全屋视觉面积 70% 以上，灯光一打墙面波浪纹无处遁形。",
+      "pitfall": "没用强光手电照墙就验收，装完射灯才发现墙面像月球表面坑洼。",
+      "action": "打磨完晚上带强光手电贴墙斜照检查平整度，选耐水腻子防潮不脱落。"
+    },
+    {
+      "id": "n_custom",
+      "name": "全屋定制复尺安装",
+      "level": 1,
+      "phase": 4,
+      "summary": "瓷砖木工完成后二次精准复尺，定制橱柜、衣柜、浴室柜并现场安装收口。",
+      "why": "全屋预算占比最大块，生产周期长达 30–45 天，必须提前卡好时间线。",
+      "pitfall": "轻信「低价投影面积」，被五金件、抽屉、拉直器、见光板加价翻倍。",
+      "action": "水电阶段就要定橱柜初测，贴完砖立刻约复尺下单，合同写死五金品牌与环保等级（ENF）。"
+    },
+    {
+      "id": "n_install",
+      "name": "主材与软装进场",
+      "level": 2,
+      "phase": 4,
+      "summary": "按「地板 → 室内门 → 定制柜 → 开关灯具洁具 → 窗帘家具」顺序进场安装。",
+      "why": "顺序一乱，后进场的工人极易磕碰刮花先装好的地板和墙面。",
+      "pitfall": "先装了木地板再装柜子却没铺厚保护膜，地板被砸出满地坑。",
+      "action": "先装完所有粉尘类大件，再集中做一次深度开荒保洁，最后进窗帘和软装。"
+    },
+    {
+      "id": "n_accept",
+      "name": "竣工验收与通风",
+      "level": 2,
+      "phase": 4,
+      "summary": "逐项核验电路通断、排水通畅、柜门五金，并科学通风除甲醛后稳稳入住。",
+      "why": "把问题全暴露在付最后一笔尾款之前，入住后少 90% 维修扯皮。",
+      "pitfall": "买一堆智商税除醛炭包却不开窗通风；没测插座相位就直接付清尾款。",
+      "action": "花 20 块钱买一个「相位检测仪」插遍全屋每个插座，再开窗对流通风。"
+    }
+  ],
+  "edges": [
+    { "source": "n_root", "target": "n_measure", "type": "builds_on", "label": "第一步定总盘" },
+    { "source": "n_root", "target": "n_mode", "type": "builds_on", "label": "选合作方式" },
+    { "source": "n_root", "target": "n_demo", "type": "builds_on", "label": "隐蔽工程起点" },
+    { "source": "n_root", "target": "n_water_elec", "type": "builds_on", "label": "最核心隐蔽项" },
+    { "source": "n_root", "target": "n_tiling", "type": "builds_on", "label": "面子工程主力" },
+    { "source": "n_root", "target": "n_custom", "type": "builds_on", "label": "最大笔主材" },
+    { "source": "n_measure", "target": "n_layout", "type": "prerequisite", "label": "尺寸决定布局" },
+    { "source": "n_measure", "target": "n_mode", "type": "prerequisite", "label": "预算决定全半包" },
+    { "source": "n_mode", "target": "n_contract", "type": "prerequisite", "label": "锁定增项条款" },
+    { "source": "n_layout", "target": "n_demo", "type": "prerequisite", "label": "按图拆改砌墙" },
+    { "source": "n_layout", "target": "n_water_elec", "type": "pitfall_link", "label": "定家具才定插座" },
+    { "source": "n_contract", "target": "n_water_elec", "type": "pitfall_link", "label": "防按米恶意增项" },
+    { "source": "n_demo", "target": "n_water_elec", "type": "prerequisite", "label": "墙改完进水电" },
+    { "source": "n_water_elec", "target": "n_waterproof", "type": "prerequisite", "label": "封槽后刷防水" },
+    { "source": "n_waterproof", "target": "n_tiling", "type": "pitfall_link", "label": "闭水合格再贴砖" },
+    { "source": "n_tiling", "target": "n_carpentry", "type": "builds_on", "label": "泥木工序衔接" },
+    { "source": "n_tiling", "target": "n_custom", "type": "pitfall_link", "label": "墙直柜才无缝" },
+    { "source": "n_carpentry", "target": "n_paint", "type": "prerequisite", "label": "吊顶完再刮腻子" },
+    { "source": "n_paint", "target": "n_install", "type": "prerequisite", "label": "干透再装主材" },
+    { "source": "n_custom", "target": "n_install", "type": "prerequisite", "label": "按序进场防磕碰" },
+    { "source": "n_install", "target": "n_accept", "type": "prerequisite", "label": "装完逐项验尾款" }
+  ]
+}
